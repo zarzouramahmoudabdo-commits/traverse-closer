@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b3a63">
+<title>تقفيل الترافيرس</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+    <rect width="48" height="48" rx="11" fill="#0b3a63"/>
+    <path d="M10 33 L19 14 L35 12 L38 30 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="10" cy="33" r="3.2" fill="#2ec4b6"/>
+    <circle cx="19" cy="14" r="2.6" fill="#fff"/>
+    <circle cx="35" cy="12" r="2.6" fill="#fff"/>
+    <circle cx="38" cy="30" r="2.6" fill="#fff"/>
+  </svg>
+  <h1>تقفيل الترافيرس</h1>
+  <button id="updBtn" class="iconbtn" type="button" aria-label="تحديث التطبيق" title="تحديث التطبيق">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/>
+    </svg>
+    <span id="updDot" class="dot" hidden></span>
+  </button>
+</header>
+
+<main>
+  <section class="card">
+    <div class="seg" id="modeSeg" role="tablist">
+      <button type="button" data-mode="pts" class="on">إحداثيات النقاط</button>
+      <button type="button" data-mode="legs">أطوال وأزيموت</button>
+      <button type="button" data-mode="poly">زوايا + أطوال</button>
+    </div>
+    <p class="hint" id="modeHint"></p>
+
+    <div class="row2">
+      <label>طريقة توزيع الخطأ
+        <select id="method">
+          <option value="bowditch">بودتش (البوصلة)</option>
+          <option value="transit">ترانزيت</option>
+          <option value="equal">بالتساوي</option>
+        </select>
+      </label>
+      <label>المنازل العشرية
+        <select id="dec">
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </label>
+    </div>
+    <label class="chk" id="closedWrap"><input type="checkbox" id="closed" checked> <span>ترافيرس مقفول (النهاية = نقطة البداية)</span></label>
+  </section>
+
+  <section class="card" id="inputs"></section>
+
+  <div class="actions">
+    <button id="calc" type="button" class="primary">احسب وقفّل</button>
+    <button id="sample" type="button" class="ghost">مثال</button>
+    <button id="clear" type="button" class="ghost danger">مسح</button>
+  </div>
+
+  <section id="out" aria-live="polite"></section>
+
+  <footer>الإصدار <span id="ver">—</span></footer>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <h2 id="mTitle"></h2>
+    <div id="mBody"></div>
+    <div id="mBtns" class="mbtns"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="appinfo.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script src="update.js"></script>
+</body>
+</html>
